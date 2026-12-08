@@ -147,7 +147,16 @@ class Simulation:
         self.last_change = np.zeros(len(self.ids))
         self.empty_min = np.zeros(len(self.ids))
         self.overfull_min = np.zeros(len(self.ids))
+        # czas zapisujemy w minutach symulacji; na znaczniki UTC zamieniamy raz, na koncu (run)
         self.events, self.trips, self.snapshots, self.fleet = [], [], [], []
+        self.lat = params.stations.lat.to_numpy(float)
+        self.lon = params.stations.lon.to_numpy(float)
+        # sasiednie stacje w zasiegu pieszym, od najblizszej (alternative wola to przy kazdej pustej stacji)
+        walk = params.network.bike_km
+        self.walk_neighbours = []
+        for i in range(len(self.ids)):
+            order = np.argsort(walk[i], kind="stable")
+            self.walk_neighbours.append([int(j) for j in order if j != i and walk[i, j] <= params.max_walk_km])
         self.lost = self.rentals = self.returned = self.relocated = 0
         self.extra_min = 0.0
         self.extra_activities = []
@@ -228,11 +237,12 @@ class Simulation:
         self.client_rng = random_stream(seed + 999, "client_agent_decisions")
         self.app_history: List[Tuple[float, Dict[str, int]]] = []
 
-    def stamp(self, minute=None):
-        return self.p.start_time + pd.Timedelta(minutes=float(self.env.now if minute is None else minute))
+    def times(self, minutes):
+        """Minuty symulacji -> znaczniki UTC (wektorowo; pd.Timestamp na kazde zdarzenie byl najwolniejszy)."""
+        return self.p.start_time + pd.to_timedelta(np.asarray(minutes, dtype=float), unit="min")
 
     def log(self, kind, station=None, **fields):
-        self.events.append({"time": self.stamp(), "minute": float(self.env.now), "event": kind,
+        self.events.append({"minute": float(self.env.now), "event": kind,
                             "station_id": self.ids[station] if station is not None and isinstance(station, int) else (station if station is not None else None), **fields})
 
     def touch(self, station):
@@ -264,25 +274,17 @@ class Simulation:
             self.audit()
 
     def alternative(self, origin, want_bike, delayed_app=False):
-        distances = self.p.network.bike_km[origin]
-        target_inventory = self.inventory
+        """Najblizsza stacja w zasiegu pieszym z rowerem (want_bike) albo z wolnym stojakiem. Klient z aplikacja
+        widzi stan sprzed app_delay_min minut (ostatnia migawka najblizsza tej chwili)."""
         if delayed_app and self.p.app_delay_min > 0 and self.app_history:
             target_time = max(0.0, self.env.now - self.p.app_delay_min)
-            snapshot = min(self.app_history, key=lambda x: abs(x[0] - target_time))
-            counts_proxy = [snapshot[1].get(sid, len(self.inventory[idx])) for idx, sid in enumerate(self.ids)]
-            for station in np.argsort(distances, kind="stable"):
-                if station == origin or distances[station] > self.p.max_walk_km:
-                    continue
-                available = counts_proxy[station] > 0 if want_bike else counts_proxy[station] < self.capacity[station]
-                if available:
-                    return int(station)
-            return None
-        for station in np.argsort(distances, kind="stable"):
-            if station == origin or distances[station] > self.p.max_walk_km:
-                continue
-            available = len(target_inventory[station]) > 0 if want_bike else len(target_inventory[station]) < self.capacity[station]
-            if available:
-                return int(station)
+            counts = min(self.app_history, key=lambda x: abs(x[0] - target_time))[1]
+        else:
+            counts = None
+        for station in self.walk_neighbours[origin]:
+            count = counts[station] if counts is not None else len(self.inventory[station])
+            if (count > 0) if want_bike else (count < self.capacity[station]):
+                return station
         return None
 
     def customer(self, request):
@@ -397,9 +399,9 @@ class Simulation:
     def add_trip(self, bike, origin, destination, departure, kind, request_id=None):
         self.trips.append({"bike": bike.number, "from_station": self.ids[origin], "to_station": self.ids[destination],
                            "from_type": "station", "to_type": "station",
-                           "from_lat": float(self.p.stations.lat.iloc[origin]), "from_lon": float(self.p.stations.lon.iloc[origin]),
-                           "to_lat": float(self.p.stations.lat.iloc[destination]), "to_lon": float(self.p.stations.lon.iloc[destination]),
-                           "t_departure": self.stamp(departure), "t_arrival": self.stamp(),
+                           "from_lat": float(self.lat[origin]), "from_lon": float(self.lon[origin]),
+                           "to_lat": float(self.lat[destination]), "to_lon": float(self.lon[destination]),
+                           "t_departure": float(departure), "t_arrival": float(self.env.now),
                            "duration_min": self.env.now - departure, "type": kind,
                            "network_km": float((self.p.network.bike_km if kind == "user" else self.p.network.truck_km)[origin, destination]),
                            "distance_km": float((self.p.network.bike_km if kind == "user" else self.p.network.truck_km)[origin, destination]),
@@ -616,36 +618,44 @@ class Simulation:
             yield self.env.timeout(self.p.dispatch_interval_min if self.scenario != "operator" else 0)
 
     def snapshot(self):
+        counts = np.fromiter((len(station) for station in self.inventory), dtype=int, count=len(self.ids))
+        if self.p.oracle:
+            in_transit = np.bincount(np.fromiter(self.in_transit_destinations.values(), dtype=int),
+                                     minlength=len(self.ids))
         signals = np.zeros(len(self.ids))
-        for i, sid in enumerate(self.ids):
-            count = len(self.inventory[i])
-            cap = self.capacity[i]
-            in_tr = sum(1 for dest in self.in_transit_destinations.values() if dest == i) if self.p.oracle else 0
-            exp_ret = 1.0 if not self.p.oracle else in_tr
-            fc = self.station_agents[i].forecast_bikes(in_tr, exp_ret, 1.0)
-            sig, state, changed = self.station_agents[i].update_signal(fc)
+        for i, agent in enumerate(self.station_agents):
+            in_tr = int(in_transit[i]) if self.p.oracle else 0
+            fc = agent.forecast_bikes(in_tr, in_tr if self.p.oracle else 1.0, 1.0)
+            sig, state, changed = agent.update_signal(fc)
             signals[i] = sig
             if changed:
-                event_name = "signal_on" if state != "normal" else "signal_off"
-                self.log(event_name, i)
+                self.log("signal_on" if state != "normal" else "signal_off", i)
 
-        pressures = self.field.compute_pressure(signals)
-        app_state = {}
-        for i, sid in enumerate(self.ids):
-            count = len(self.inventory[i])
-            app_state[sid] = count
-            self.snapshots.append({"time": self.stamp(), "station_id": sid, "bikes": count,
-                                   "capacity": int(self.capacity[i]), "docks": max(0, int(self.capacity[i]) - count),
-                                   "ebikes": 0, "ebikes_low": 0, "is_empty": count == 0,
-                                   "is_overfull": count > self.capacity[i], "is_spike": False, "numbers_mismatch": False,
-                                   "pressure": float(round(pressures[i], 3))})
-        self.app_history.append((float(self.env.now), app_state))
+        pressures = np.round(self.field.compute_pressure(signals), 3)
+        # migawka jako tablice; ramke station_timeseries skladamy raz, na koncu (run)
+        self.snapshots.append((float(self.env.now), counts, pressures))
+        self.app_history.append((float(self.env.now), counts))
         if len(self.app_history) > 100:
             self.app_history.pop(0)
 
-        self.fleet.append({"time": self.stamp(), "at_stations": sum(map(len, self.inventory)),
+        self.fleet.append({"time": float(self.env.now), "at_stations": int(counts.sum()),
                            "in_use": len(self.in_transit), "on_trucks": sum(map(len, self.cargo)), "total": self.total})
         self.audit()
+
+    def station_timeseries(self):
+        n = len(self.ids)
+        if not self.snapshots:
+            return pd.DataFrame(columns=["time", "station_id", "bikes", "capacity", "docks", "ebikes", "ebikes_low",
+                                         "is_empty", "is_overfull", "is_spike", "numbers_mismatch", "pressure"])
+        minutes = np.repeat([s[0] for s in self.snapshots], n)
+        bikes = np.concatenate([s[1] for s in self.snapshots])
+        capacity = np.tile(self.capacity.astype(int), len(self.snapshots))
+        zeros = np.zeros(len(bikes), dtype=int)
+        return pd.DataFrame({"time": self.times(minutes), "station_id": np.tile(np.array(self.ids, dtype=object), len(self.snapshots)),
+                             "bikes": bikes, "capacity": capacity, "docks": np.maximum(0, capacity - bikes),
+                             "ebikes": zeros, "ebikes_low": zeros, "is_empty": bikes == 0, "is_overfull": bikes > capacity,
+                             "is_spike": np.zeros(len(bikes), dtype=bool), "numbers_mismatch": np.zeros(len(bikes), dtype=bool),
+                             "pressure": np.concatenate([s[2] for s in self.snapshots]).astype(float)})
 
     def clock(self):
         while True:
@@ -689,6 +699,7 @@ class Simulation:
                 "bikes_in_transit_at_end": len(self.in_transit), "bikes_on_trucks_at_end": sum(map(len, self.cargo)),
                 "conservation_checks": self.audit_count}
         events = pd.DataFrame(self.events)
+        events.insert(0, "time", self.times(events["minute"]) if len(events) else pd.Series(dtype="datetime64[ns, UTC]"))
         for column in ("bike", "request_id", "from_station", "to_station", "truck_id", "user_id", "user_type", "has_app", "task_id", "cost_min", "n_bikes", "load"):
             if column not in events:
                 events[column] = pd.Series(dtype="object")
@@ -696,10 +707,14 @@ class Simulation:
                         "t_departure", "t_arrival", "duration_min", "type", "network_km", "distance_km", "is_ebike", "battery_start",
                         "elev_diff_m", "same_station", "is_flicker", "from_loose", "to_loose", "is_long", "too_fast", "request_id"]
         trips = pd.DataFrame(self.trips, columns=trip_columns)
+        for column in ("t_departure", "t_arrival"):
+            trips[column] = self.times(trips[column].to_numpy(float))
+        fleet = pd.DataFrame(self.fleet)
+        fleet["time"] = self.times(fleet["time"].to_numpy(float))
         station_kpis = pd.DataFrame({"station_id": self.ids, "empty_minutes": self.empty_min,
                                      "overfull_minutes": self.overfull_min, "empty_share": self.empty_min / self.duration})
         user_outcomes = pd.DataFrame(self.user_outcome_records)
-        return SimulationResult(events, pd.DataFrame(self.snapshots), trips, pd.DataFrame(self.fleet), self.requests,
+        return SimulationResult(events, self.station_timeseries(), trips, fleet, self.requests,
                                 station_kpis, kpis, user_outcomes=user_outcomes)
 
 def run_simulation(params, scenario, seed):

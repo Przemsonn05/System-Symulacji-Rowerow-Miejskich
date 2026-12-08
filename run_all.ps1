@@ -1,4 +1,4 @@
-# Caly lancuch jednym poleceniem: dane -> modele -> symulacja (H3) -> metryki i hipotezy -> eksport 3D.
+# Caly lancuch jednym poleceniem: dane -> modele -> symulacja (H3) -> metryki i hipotezy -> biznes -> eksport 3D.
 #
 #   ./run_all.ps1                 # pelny przebieg (30 replikacji, 1000 permutacji modeli zerowych)
 #   ./run_all.ps1 -Quick          # sprawdzenie calego lancucha przed prezentacja (~10-15 min)
@@ -9,6 +9,7 @@
 #   processed/model/              modele popytu, OD, czasu jazdy, sim_params.json (Osoba 2)
 #   results/h3_<dzien>/           eksperyment H3 (REPORT.md, wykresy, przebiegi)
 #   docs/wyniki/                  hipotezy H2, A, B, C i raport emergencji (dane vs model)
+#   docs/biznes/                  analiza biznesowa: RAPORT_BIZNESOWY.md, wykresy, wyniki.json
 #   unity/Assets/StreamingAssets/veturilo/   dane wizualizacji 3D (dni + wybrane przebiegi modelu)
 param(
     [switch]$Quick,
@@ -83,6 +84,9 @@ if (Test-Path -LiteralPath "$simRun/station_timeseries.parquet") {
 } else {
     Py -m src.metrics processed --perm $perm --out docs/wyniki
 }
+
+Step 'Analiza biznesowa: flota, algorytm, nowe stacje, teren (docs/biznes)'
+if ($Quick) { Py -m src.business --quick --jobs $Jobs } else { Py -m src.business --jobs $Jobs }
 
 Step 'Eksport do wizualizacji 3D'
 Py -m src.viz.export

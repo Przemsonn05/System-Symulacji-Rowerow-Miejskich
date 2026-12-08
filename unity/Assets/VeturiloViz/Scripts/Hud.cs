@@ -67,9 +67,9 @@ namespace Veturilo.Viz
             kFleet = KpiRow(kpi, "Na stacjach / poza obiegiem", ref y, Mats.Ok);
             kLost = KpiRow(kpi, "Utracony popyt od północy (szac.)", ref y, LostDemandLayer.LostColor(12f), out kLostLabel);
             Ui.Label(kpi, "Przejazdy na godzinę", 14, new Vector2(18, y - 6), new Vector2(420, 20), color: Ui.TextDim);
-            tripsChart = new BarChart(kpi, new Vector2(18, y - 28), new Vector2(414, 92), 25, new Color(1f, 0.8f, 0.2f, 0.6f), Color.white);
+            tripsChart = new BarChart(kpi, new Vector2(18, y - 28), new Vector2(414, 92), 25, new Color(1f, 0.8f, 0.2f, 0.6f), Ui.Highlight);
             Ui.Label(kpi, "Puste stacje w ciągu dnia (średnio co 30 min)", 14, new Vector2(18, y - 130), new Vector2(420, 20), color: Ui.TextDim);
-            emptyChart = new BarChart(kpi, new Vector2(18, y - 152), new Vector2(414, 70), 50, new Color(0.95f, 0.2f, 0.25f, 0.55f), Color.white);
+            emptyChart = new BarChart(kpi, new Vector2(18, y - 152), new Vector2(414, 70), 50, new Color(0.95f, 0.2f, 0.25f, 0.55f), Ui.Highlight);
             for (int h = 0; h <= 24; h += 6)
             {
                 var tick = Ui.Label(kpi, h.ToString("00"), 11, new Vector2(18 + 414f * h / 25f - 6, y - 224), new Vector2(30, 14), color: Ui.TextDim);
@@ -138,7 +138,7 @@ namespace Veturilo.Viz
             stNow = Ui.Label(stationPanel, "", 24, new Vector2(16, -38), new Vector2(360, 32), style: FontStyle.Bold);
             stInfo = Ui.Label(stationPanel, "", 13, new Vector2(16, -74), new Vector2(362, 120), color: Ui.TextDim);
             Ui.Label(stationPanel, "Rowery na stacji w ciągu dnia", 12, new Vector2(16, -204), new Vector2(360, 16), color: Ui.TextDim);
-            stationChart = new BarChart(stationPanel, new Vector2(16, -222), new Vector2(358, 48), 96, new Color(0.25f, 0.85f, 0.45f, 0.6f), Color.white);
+            stationChart = new BarChart(stationPanel, new Vector2(16, -222), new Vector2(358, 48), 96, new Color(0.25f, 0.85f, 0.45f, 0.6f), Ui.Highlight);
             Ui.Label(stationPanel, "Wypożyczenia (żółte) i zwroty (niebieskie) co godzinę", 12, new Vector2(16, -278), new Vector2(360, 16), color: Ui.TextDim);
             flowChart = new BarChart(stationPanel, new Vector2(16, -296), new Vector2(358, 44), 48, Mats.Bike, Color.white);
             flowChart.SetColors(i => i % 2 == 0 ? new Color(1f, 0.8f, 0.2f, 0.75f) : new Color(0.3f, 0.75f, 1f, 0.75f));
@@ -204,7 +204,7 @@ namespace Veturilo.Viz
             followPanel.gameObject.SetActive(false);
 
             // pasek zdarzen "na zywo" (u gory na srodku)
-            tickerPanel = Ui.Panel("Ticker", root, new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(640, 118), new Color(0.03f, 0.04f, 0.06f, 0.78f));
+            tickerPanel = Ui.Panel("Ticker", root, new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(640, 118), Ui.PanelBg);
             tickerPanel.pivot = new Vector2(0.5f, 1);
             Ui.Label(tickerPanel, "NA ŻYWO", 12, new Vector2(16, -10), new Vector2(120, 16), color: Ui.Accent, style: FontStyle.Bold);
             tickerText = Ui.Label(tickerPanel, "", 15, new Vector2(16, -28), new Vector2(608, 88));
@@ -232,19 +232,19 @@ namespace Veturilo.Viz
             foreach (var name in new[] { "Info", "KPI", "View" }) mainPanels.Add(root.Find(name).gameObject);
 
             // napisy pokazu (nad osia czasu, na srodku)
-            captionPanel = Ui.Panel("Caption", root, new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(980, 86), new Color(0.02f, 0.03f, 0.05f, 0.82f));
+            captionPanel = Ui.Panel("Caption", root, new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(980, 86), Ui.PanelBg);
             captionPanel.pivot = new Vector2(0.5f, 0);
             caption = Ui.Label(captionPanel, "", 24, new Vector2(24, -14), new Vector2(932, 64), TextAnchor.MiddleCenter);
             captionPanel.gameObject.SetActive(false);
 
             // tooltip stacji
-            tooltipRect = Ui.Panel("Tooltip", root, new Vector2(0, 0), Vector2.zero, new Vector2(360, 34), new Color(0, 0, 0, 0.82f), false);
+            tooltipRect = Ui.Panel("Tooltip", root, new Vector2(0, 0), Vector2.zero, new Vector2(360, 34), Ui.PanelStrong, false);
             tooltipRect.pivot = new Vector2(0, 0);
             tooltip = Ui.Label(tooltipRect, "", 15, new Vector2(10, -7), new Vector2(340, 24));
             tooltipRect.gameObject.SetActive(false);
 
             // pomoc
-            helpPanel = Ui.Panel("Help", root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(780, 680), new Color(0.03f, 0.04f, 0.06f, 0.96f));
+            helpPanel = Ui.Panel("Help", root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(780, 680), Ui.PanelStrong);
             helpPanel.pivot = new Vector2(0.5f, 0.5f);
             help = Ui.Label(helpPanel, HelpText, 16, new Vector2(30, -24), new Vector2(720, 640));
             helpPanel.gameObject.SetActive(false);
@@ -275,7 +275,8 @@ namespace Veturilo.Viz
             "F łuki OD · G ślady dnia · U utracony popyt · K korki · P mieszkańcy · M mapa · H ukryj panele\n" +
             "Klik na rower lub ciężarówkę – kamera jedzie za nim (Esc – koniec)\n" +
             "Warstwa Efekty – bloom, SSAO i odbicia w wodzie (wyłącz na słabszym komputerze)\n" +
-            "F12 – zrzut ekranu (folder Screenshots obok projektu / aplikacji)";
+            "F12 – zrzut ekranu (folder Screenshots obok projektu / aplikacji)\n" +
+            "L – jasny dzień niezależnie od godziny (pod rzutnik; ciemny motyw: uruchom z -ciemny)";
 
         static Text KpiRow(Transform parent, string label, ref int y, Color c) => KpiRow(parent, label, ref y, c, out _);
 
@@ -327,7 +328,7 @@ namespace Veturilo.Viz
             }
             emptyChart.SetValues(e);
             dayLabel.text = d.Day.label;
-            title.text = (d.IsSim ? $"<color=#ff9f40>MODEL · {d.SourceLabel.Replace("MODEL · ", "")}</color>" : "VETURILO · dane rzeczywiste") +
+            title.text = (d.IsSim ? $"<color={Ui.HexModel}>MODEL · {d.SourceLabel.Replace("MODEL · ", "")}</color>" : "VETURILO · dane rzeczywiste") +
                          $" · {d.Day.trips.dep.Length} przejazdów" + (d.Day.coverage < 0.95f ? $" · pokrycie {d.Day.coverage:P0}" : "");
             kLostLabel.text = d.IsSim ? "Utracony popyt od północy (model)" : "Utracony popyt od północy (szac.)";
             kTrucksLabel.text = d.IsSim ? "Kursy ciężarówek (model)" : "Relokacje operatora";
@@ -359,23 +360,23 @@ namespace Veturilo.Viz
             eventsLine.text = app.Context.ActiveEvents > 0 ? "Teraz: " + app.Context.ActiveEventNames
                             : day.events != null && day.events.Length > 0 ? "Wydarzenia dziś: " + string.Join(", ", day.events) : "";
             if (d.IsSim)
-                eventsLine.text = $"<color=#ffffff>Agenci: czeka {app.Agents.Waiting} · idzie {app.Agents.Walking} · odchodzi {app.Agents.Leaving}" +
-                                  $" · zadania {app.Agents.ActiveTasks}</color>" + (app.Cascades.Active > 0 ? $"\n<color=#ff4d8c>fale pustek teraz: {app.Cascades.Active}</color>" : "");
+                eventsLine.text = $"<color={Ui.HexStrong}>Agenci: czeka {app.Agents.Waiting} · idzie {app.Agents.Walking} · odchodzi {app.Agents.Leaving}" +
+                                  $" · zadania {app.Agents.ActiveTasks}</color>" + (app.Cascades.Active > 0 ? $"\n<color={Ui.HexWave}>fale pustek teraz: {app.Cascades.Active}</color>" : "");
             else if (app.Cascades.Active > 0 && app.LayerOn("Fale pustek"))
-                eventsLine.text = $"<color=#ff4d8c>Fale pustek teraz: {app.Cascades.Active} ({app.Cascades.ActiveStations} stacji)</color>" +
+                eventsLine.text = $"<color={Ui.HexWave}>Fale pustek teraz: {app.Cascades.Active} ({app.Cascades.ActiveStations} stacji)</color>" +
                                   (eventsLine.text.Length > 0 ? "\n" + eventsLine.text : "");
             if (eventsLine.text.Length > 110) eventsLine.text = eventsLine.text.Substring(0, 107) + "...";
 
             var k = day.kpi;
             bool known = k.known[slot] == 1;
             kInUse.text = app.Bikes.ActiveCount.ToString();
-            kTrips.text = $"{app.Bikes.StartedCount} <size=14><color=#9aa3b0>z {day.trips.dep.Length}</color></size>";
-            kEmpty.text = known ? $"{k.empty[slot]} <size=14><color=#9aa3b0>z {d.Stations.Length}</color></size>" : "–";
+            kTrips.text = $"{app.Bikes.StartedCount} <size=14><color={Ui.HexDim}>z {day.trips.dep.Length}</color></size>";
+            kEmpty.text = known ? $"{k.empty[slot]} <size=14><color={Ui.HexDim}>z {d.Stations.Length}</color></size>" : "–";
             kOver.text = known ? k.overfull[slot].ToString() : "–";
-            kTrucks.text = $"{app.Trucks.DoneCount} <size=14><color=#9aa3b0>({app.Trucks.BikesMovedToday} rowerów)</color></size>";
+            kTrucks.text = $"{app.Trucks.DoneCount} <size=14><color={Ui.HexDim}>({app.Trucks.BikesMovedToday} rowerów)</color></size>";
             int away = k.awayLong != null && k.awayLong.Length > slot ? k.awayLong[slot] : -1;
-            kLost.text = d.IsSim ? $"{d.TotalLostAt(t):0} <size=14><color=#9aa3b0>osób</color></size>"
-                       : d.HasLost ? $"≈ {d.TotalLostAt(t):0} <size=14><color=#9aa3b0>osób</color></size>" : "–";
+            kLost.text = d.IsSim ? $"{d.TotalLostAt(t):0} <size=14><color={Ui.HexDim}>osób</color></size>"
+                       : d.HasLost ? $"≈ {d.TotalLostAt(t):0} <size=14><color={Ui.HexDim}>osób</color></size>" : "–";
             kFleet.text = (known ? k.atStations[slot].ToString() : "–") + (away >= 0 ? $" / {away}" : "");
 
             int hour = Mathf.Clamp(Mathf.FloorToInt(t / 3600f), 0, 24);
@@ -434,8 +435,8 @@ namespace Veturilo.Viz
             int rank = Mathf.RoundToInt(d.EmptyRank[v.Index] * (d.Stations.Length - 1)) + 1;
             int emptyMin = d.EmptyMinutes(v.Index, t);
             stInfo.text =
-                $"ostatnia godzina: <color=#ffcc33>{v.Departures} wypożyczeń</color>, <color=#4dbfff>{v.Arrivals} zwrotów</color>" +
-                (emptyMin > 0 ? $"  <color=#f23340>pusta od {emptyMin} min</color>" : "") +
+                $"ostatnia godzina: <color={Ui.HexData}>{v.Departures} wypożyczeń</color>, <color={Ui.HexArrive}>{v.Arrivals} zwrotów</color>" +
+                (emptyMin > 0 ? $"  <color={Ui.HexEmpty}>pusta od {emptyMin} min</color>" : "") +
                 $"\npusta przez {s.shareEmpty:P0} czasu ({rank}. z {d.Stations.Length}) · przepełniona {s.shareOverfull:P0}" +
                 $"\n300 m: {s.nRestaurants} lokali, {s.nBars + s.nCafes} barów/kawiarni, {s.nOffices} biur, {s.nUniversities} uczelni" +
                 $"\n500 m: {s.population} mieszkańców · {s.transitDepartures} odjazdów komunikacji" +
@@ -475,7 +476,7 @@ namespace Veturilo.Viz
                 if (m > 0) list.Add((v, m));
             }
             list.Sort((a, b) => b.min.CompareTo(a.min));
-            emptyTitle.text = list.Count > 0 ? $"Najdłużej puste teraz  <color=#f23340>({list.Count} pustych)</color>" : "Najdłużej puste teraz – brak pustych stacji";
+            emptyTitle.text = list.Count > 0 ? $"Najdłużej puste teraz  <color={Ui.HexEmpty}>({list.Count} pustych)</color>" : "Najdłużej puste teraz – brak pustych stacji";
             for (int i = 0; i < emptyRows.Length; i++)
             {
                 bool on = i < list.Count;
@@ -485,7 +486,7 @@ namespace Veturilo.Viz
                 string name = list[i].v.Info.name;
                 if (name.Length > 36) name = name.Substring(0, 35) + "…";
                 string dur = list[i].min >= 60 ? $"{list[i].min / 60} h {list[i].min % 60:00} min" : $"{list[i].min} min";
-                Ui.SetText(emptyRows[i], $"<color=#f23340>●</color> {name}  <color=#9aa3b0>{dur}</color>");
+                Ui.SetText(emptyRows[i], $"<color={Ui.HexEmpty}>●</color> {name}  <color={Ui.HexDim}>{dur}</color>");
             }
         }
 
@@ -527,10 +528,10 @@ namespace Veturilo.Viz
             {
                 var it = tickerItems[i];
                 var c = it.color; c.a = i == 0 ? 1f : 0.85f - 0.15f * i;
-                sb.Append($"<color=#9aa3b0>{d.ClockText(it.t)}</color>  <color=#{ColorUtility.ToHtmlStringRGBA(c)}>{it.text}</color>");
+                sb.Append($"<color={Ui.HexDim}>{d.ClockText(it.t)}</color>  <color=#{ColorUtility.ToHtmlStringRGBA(c)}>{it.text}</color>");
                 if (i < tickerItems.Count - 1) sb.Append('\n');
             }
-            tickerText.text = tickerItems.Count > 0 ? sb.ToString() : "<color=#9aa3b0>spokojnie – brak zdarzeń w ostatnich 45 min</color>";
+            tickerText.text = tickerItems.Count > 0 ? sb.ToString() : $"<color={Ui.HexDim}>spokojnie – brak zdarzeń w ostatnich 45 min</color>";
         }
 
         public void SetCompare(bool on)
@@ -585,15 +586,15 @@ namespace Veturilo.Viz
         {
             var day = d.Day; int slot = d.SlotAt(t);
             bool known = day.kpi.known[slot] == 1;
-            string head = d.IsSim ? $"<color=#ff9f40>MODEL</color> · {d.SourceLabel.Replace("MODEL · ", "")}"
-                                  : $"<color=#ffcc33>DANE</color> · {day.label} · {DataStore.DayTypeText(day.dayType)}";
+            string head = d.IsSim ? $"<color={Ui.HexModel}>MODEL</color> · {d.SourceLabel.Replace("MODEL · ", "")}"
+                                  : $"<color={Ui.HexData}>DANE</color> · {day.label} · {DataStore.DayTypeText(day.dayType)}";
             float lost = d.TotalLostAt(t);
-            string lostText = d.IsSim ? $"<size=26><b><color=#ff8095>{lost:0}</color></b></size> utraconych klientów"
-                                      : d.HasLost ? $"<size=26><b><color=#ff8095>≈{lost:0}</color></b></size> utraconych (szac.)" : "";
+            string lostText = d.IsSim ? $"<size=26><b><color={Ui.HexLost}>{lost:0}</color></b></size> utraconych klientów"
+                                      : d.HasLost ? $"<size=26><b><color={Ui.HexLost}>≈{lost:0}</color></b></size> utraconych (szac.)" : "";
             string km = d.IsSim && day.simKpi != null && strategies ? $" · {day.simKpi.truck_km:0} km/dobę" : "";
             return $"<b>{head}</b>\n{lostText}{km}\n" +
-                   $"<color=#9aa3b0>w drodze</color> <b>{inUse}</b> · <color=#9aa3b0>przejazdy</color> <b>{started}</b>/{day.trips.dep.Length} · " +
-                   $"<color=#9aa3b0>puste</color> <b><color=#f23340>{(known ? day.kpi.empty[slot].ToString() : "–")}</color></b>";
+                   $"<color={Ui.HexDim}>w drodze</color> <b>{inUse}</b> · <color={Ui.HexDim}>przejazdy</color> <b>{started}</b>/{day.trips.dep.Length} · " +
+                   $"<color={Ui.HexDim}>puste</color> <b><color={Ui.HexEmpty}>{(known ? day.kpi.empty[slot].ToString() : "–")}</color></b>";
         }
 
         public void ShowCaption(string text, float seconds)

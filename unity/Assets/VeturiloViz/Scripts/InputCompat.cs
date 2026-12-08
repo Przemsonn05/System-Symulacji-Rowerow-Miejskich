@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace Veturilo.Viz
 {
-    public enum K { Space, Left, Right, Up, Down, W, A, S, D, Q, E, C, H, R, F1, Digit1, Digit2, Digit3, Digit4, LeftBracket, RightBracket, Comma, Period, Escape, Shift, V, T, F, P, K, M, F12, Digit5, G, U, X, Z, N, J, Y, B, O }
+    public enum K { Space, Left, Right, Up, Down, W, A, S, D, Q, E, C, H, R, F1, Digit1, Digit2, Digit3, Digit4, LeftBracket, RightBracket, Comma, Period, Escape, Shift, V, T, F, P, K, M, F12, Digit5, G, U, X, Z, N, J, Y, B, O, L }
 
     public static class InputCompat
     {
@@ -56,6 +56,7 @@ namespace Veturilo.Viz
                 case K.Y: return Key.Y;
                 case K.B: return Key.B;
                 case K.O: return Key.O;
+                case K.L: return Key.L;
                 default: return Key.LeftShift;
             }
         }
@@ -130,6 +131,7 @@ namespace Veturilo.Viz
                 case K.Y: return KeyCode.Y;
                 case K.B: return KeyCode.B;
                 case K.O: return KeyCode.O;
+                case K.L: return KeyCode.L;
                 default: return KeyCode.LeftShift;
             }
         }

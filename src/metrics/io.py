@@ -56,6 +56,20 @@ class RunData:
         return np.where(np.isnan(b), np.nan, (b == 0).astype(float))
 
 
+def subset_days(run, days):
+    """Te same dane tylko z wybranych dni lokalnych - do uczciwego porownania z jednym dniem symulacji
+    (srednia z wielu dni wygladza przypadkowe pustki, wiec np. Moran I z 26 dni nie jest porownywalny
+    z Moranem z jednej doby)."""
+    days = set(days)
+    keep = np.isin(run.bikes.index.tz_convert(TZ).date, list(days))
+    trips = run.trips
+    if trips is not None and len(trips) and "t_departure" in trips:
+        dep = pd.to_datetime(trips["t_departure"], utc=True).dt.tz_convert(TZ).dt.date
+        trips = trips[dep.isin(days).to_numpy()]
+    return RunData(run.source, run.bikes.loc[keep], run.stations, trips,
+                   {d: t for d, t in run.day_type.items() if d in days}, run.path)
+
+
 def _grid(ts, value="bikes"):
     t = ts.copy()
     t["slot"] = t["time"].dt.floor(SLOT)

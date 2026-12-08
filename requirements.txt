@@ -21,3 +21,5 @@ pytest>=8,<10
 statsmodels>=0.14
 optuna>=3.6
 SALib>=1.5
+# src/business: model popytu stacji H6 (RidgeCV)
+scikit-learn>=1.3

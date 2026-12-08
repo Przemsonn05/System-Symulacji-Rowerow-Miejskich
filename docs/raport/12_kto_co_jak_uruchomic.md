@@ -11,7 +11,7 @@
 | **Osoba 3** | silnik symulacji (SimPy), agenci stacja / ciężarówka / dyspozytor, strategie relokacji, weryfikacja, eksperymenty H3, H5b, przejście fazowe, efekt stadny, analiza wrażliwości | `src/simulation/`, `src/agents/` | 4, 6, 8, 9 (z Osobą 1) |
 | wszyscy | wstęp, hipotezy, wnioski i ograniczenia | – | 1, 10, 11 |
 
-Zadania i postęp: issues na GitHubie (#5 Osoba 1, #6 Osoba 2, #7 Osoba 3), stan prac w [README](../../README.md#stan-prac-19112026).
+Zadania i postęp: issues na GitHubie (#5 Osoba 1, #6 Osoba 2, #7 Osoba 3), stan prac w [README](../../README.md#stan-prac-8122026).
 
 ## 12.2. Jak uruchomić
 

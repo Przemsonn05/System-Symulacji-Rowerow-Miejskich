@@ -60,6 +60,35 @@ def loglik(C, P):
     return float(np.sum(C[m] * np.log(np.clip(P[m], 1e-12, None))))
 
 
+def balance_destinations(P, C, iterations=60, prior=0.5):
+    """Model grawitacyjny podwojnie ograniczony (metoda Furnessa / IPF) dla kazdego przedzialu czasu.
+
+    Wygladzanie grawitacja (P = (C + kG) / (n + k)) zachowuje liczbe wyjazdow ze stacji, ale nie liczbe
+    przyjazdow: rowery "rozlewaja sie" po sasiadach i bilans stacji (wypozyczenia - zwroty), ktory decyduje
+    o pustoszeniu, przestaje zgadzac sie z danymi (korelacja bilansu dnia 0,15 przy 0,89 dla wolumenow).
+    Tu skalujemy kolumny: P'_ij = P_ij b_j / sum_k P_ik b_k, tak by oczekiwane przyjazdy
+    sum_i R_i P'_ij byly rowne przyjazdom z danych S_j (R, S z macierzy liczebnosci C). Wiersze zostaja
+    rozkladami prawdopodobienstwa, a struktura odleglosci z grawitacji - zachowana."""
+    P = P.copy()
+    for s in range(P.shape[0]):
+        R = C[s].sum(axis=1)
+        if R.sum() <= 0:
+            continue
+        S = C[s].sum(axis=0) + prior  # jak A: pol przejazdu a priori, zeby rzadkie stacje nie dostaly zera
+        S = S * R.sum() / S.sum()
+        b = np.ones(P.shape[2])
+        base = P[s]
+        for _ in range(iterations):
+            Q = base * b
+            Q /= Q.sum(axis=1, keepdims=True)
+            arrivals = R @ Q
+            b *= np.where(arrivals > 0, S / np.maximum(arrivals, 1e-12), 1.0)
+            b = np.clip(b, 1e-3, 1e3)
+        Q = base * b
+        P[s] = Q / Q.sum(axis=1, keepdims=True)
+    return P
+
+
 class OdModel:
     def fit(self, trips, station_ids, stations):
         self.station_ids = list(station_ids)
@@ -73,7 +102,11 @@ class OdModel:
         self.P = (C + SMOOTH_K * self.gravity()) / (C.sum(axis=2, keepdims=True) + SMOOTH_K)
         # empiryczna z minimalnym wygladzeniem (bez zer), tylko do porownania w evaluate()
         self.E = (C + 0.01) / (C.sum(axis=2, keepdims=True) + 0.01 * C.shape[2])
+        if self.balanced:
+            self.P = balance_destinations(self.P, C)
         return self
+
+    balanced = True  # podwojne ograniczenie (Furness); False = wersja z 18.11 do porownania
 
     def gravity(self):
         return gravity(self.A, self.D, self.beta, self.delta)

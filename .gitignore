@@ -24,3 +24,6 @@ data/static/osm/*
 !data/static/osm/viz_routes_drive.parquet
 # Surowe pobrane pliki (GTFS ~100 MB, populacja ~50 MB) - odtwarzane przez fetch_static
 data/static/cache/
+
+# paczka do oddania (tools/pakuj_zip.ps1)
+dist/

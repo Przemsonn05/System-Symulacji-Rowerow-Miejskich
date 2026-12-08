@@ -341,6 +341,7 @@ namespace Veturilo.Viz
             if (InputCompat.Down(K.P)) ToggleLayer("Mieszkańcy");
             if (InputCompat.Down(K.M)) ToggleLayer("Mapa");
             if (InputCompat.Down(K.F12)) Screenshot();
+            if (InputCompat.Down(K.L)) { Env.ForceDay = !Env.ForceDay; Hud.ShowMessage(Env.ForceDay ? "Jasny dzień (pod rzutnik) – klawisz L" : "Pora dnia z danych – klawisz L"); }
             if (InputCompat.Down(K.Escape))
             {
                 if (Hud.CloseHelp()) { }
@@ -405,7 +406,7 @@ namespace Veturilo.Viz
                 float left = Mathf.Max(0, tr.arr[i] - t) / 60f;
                 Hud.SetFollow($"<b>Rower #{tr.bike[i]}</b>{(tr.ebike[i] == 1 ? " · e-rower" : "")}\n" +
                               $"{PlaceName(tr.fromSt[i])}  →  {PlaceName(tr.toSt[i])}\n" +
-                              $"<color=#9aa3b0>{tr.km[i]:0.0} km · {(tr.arr[i] - tr.dep[i]) / 60f:0} min · do celu {left:0} min · Esc – koniec</color>");
+                              $"<color={Ui.HexDim}>{tr.km[i]:0.0} km · {(tr.arr[i] - tr.dep[i]) / 60f:0} min · do celu {left:0} min · Esc – koniec</color>");
             }
             else
             {
@@ -421,7 +422,7 @@ namespace Veturilo.Viz
                 string who = Data.IsSim ? $"Ciężarówka {(tk.truck != null && tk.truck.Length > i ? tk.truck[i] + 1 : 1)} (model)" : "Ciężarówka operatora";
                 Hud.SetFollow($"<b>{who} · {tk.n[i]} rowerów</b>\n" +
                               $"{PlaceName(tk.fromSt[i])}  →  {PlaceName(tk.toSt[i])}\n" +
-                              $"<color=#9aa3b0>relokacja · do celu {left:0} min · Esc – koniec</color>");
+                              $"<color={Ui.HexDim}>relokacja · do celu {left:0} min · Esc – koniec</color>");
             }
         }
 

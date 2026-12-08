@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from .emergence import compare, emergence_report, summary_table
+from .io import load_run, subset_days
 
 
 def _clean(o):
@@ -48,6 +49,9 @@ def markdown(reports, tab, png=None):
                  (f"{v:.0f}" if isinstance(v, (float, np.floating)) else str(v)) for v in row]
         lines.append(f"| {k} | " + " | ".join(cells) + " |")
     lines += ["", "## Jak czytać", "",
+              "- **Kolumna „dane, te same dni”**: dane rzeczywiste z tych samych dni co przebieg symulacji – to z nią "
+              "porównujemy model. Miary z jednej doby różnią się od średnich z całego sezonu z samej konstrukcji "
+              "(np. Moran I i Gini z wielu dni są wyższe, bo przypadkowe pustki się uśredniają).",
               "- **Gini pustek / 10% stacji**: skupienie czasu pustek na niewielu stacjach (H2).",
               "- **Moran I**: czy stacje często puste leżą obok siebie (sąsiad ≤ 1 km, wagi standaryzowane "
               "wierszami; 0 = brak wzoru, > 0 = skupiska). p z 999 permutacji.",
@@ -87,11 +91,18 @@ def main():
     reports = {"dane": emergence_report(args.data, n_perm=args.perm)}
     if args.sim:
         reports["symulacja"] = emergence_report(args.sim, n_perm=args.perm)
+        # uczciwe porownanie: dane z tych samych dni co symulacja (miary z 1 doby i srednia z wielu dni roznia sie
+        # z samej konstrukcji - np. Moran I usrednionych pustek jest wyzszy niz w pojedynczym dniu)
+        same = [dt.date.fromisoformat(d) for d in reports["symulacja"]["days"]]
+        if same:
+            reports["dane, te same dni"] = emergence_report(subset_days(load_run(args.data), same), n_perm=args.perm)
+    order = ["dane", "dane, te same dni", "symulacja"]
+    reports = {k: reports[k] for k in order if k in reports}
     tab = summary_table(reports)
     png = None
     if args.sim:
         png = out / "emergencja.png"
-        compare(reports["dane"], reports["symulacja"], png)
+        compare(reports.get("dane, te same dni", reports["dane"]), reports["symulacja"], png)
     (out / "emergencja.md").write_text(markdown(reports, tab, png), encoding="utf-8")
     slim = {k: {kk: vv for kk, vv in r.items() if kk not in ("durations", "empty_share")} for k, r in reports.items()}
     for k, r in reports.items():

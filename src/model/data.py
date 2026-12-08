@@ -11,8 +11,8 @@ from ..data.config import PROCESSED, STATIC, TZ
 OUT = PROCESSED / "model"
 
 # Podzial czasowy (daty lokalne, wlacznie). Kalibracja na wczesniejszych dniach, test na pozniejszych.
-CALIB = (dt.date(2026, 10, 23), dt.date(2026, 11, 10))
-VALID = (dt.date(2026, 11, 11), dt.date(2026, 11, 17))
+CALIB = (dt.date(2026, 10, 23), dt.date(2026, 11, 15))  # plan zespolu: kalibracja 23.10-15.11
+VALID = (dt.date(2026, 11, 16), dt.date(2026, 11, 27))  # walidacja 16-27.11; 28-30.11 osobno (koniec sezonu)
 
 # Bloki pory dnia: wlasny poziom popytu stacji w kazdym bloku i osobne macierze OD.
 BLOCKS = [("noc", 0, 6), ("rano", 6, 10), ("poludnie", 10, 15), ("popoludnie", 15, 19), ("wieczor", 19, 24)]

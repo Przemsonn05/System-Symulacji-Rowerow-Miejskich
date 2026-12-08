@@ -32,6 +32,8 @@ namespace Veturilo.Viz
         /// 0 = pelny dzien, 1 = noc (slonce < -6 st., po zmierzchu cywilnym).
         public float Night01 { get; private set; }
         public bool IsNight => SunElevation < -4f;
+        /// Jasny dzien niezaleznie od godziny (rzutnik, nagrania). Domyslnie w jasnym motywie; klawisz L.
+        public bool ForceDay = Ui.Light;
 
         public void Init(Camera c)
         {
@@ -66,6 +68,7 @@ namespace Veturilo.Viz
             SunElevation = data.HourValue(h.sunElevation, t);
             Precip = data.HourValue(h.precip, t);
             Cloud = data.HourValue(h.cloud, t) / 100f;
+            if (ForceDay) { SunElevation = Mathf.Max(SunElevation, 38f); Cloud = Mathf.Min(Cloud, 0.35f); }
             Wind = data.HourValue(h.wind, t);
             // mokro: deszcz z ostatnich 2 h, starszy coraz slabiej (deterministycznie - dziala tez przy przewijaniu)
             float wet = 0;

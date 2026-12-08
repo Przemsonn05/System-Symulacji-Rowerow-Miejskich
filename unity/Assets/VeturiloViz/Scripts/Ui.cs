@@ -11,12 +11,30 @@ namespace Veturilo.Viz
 {
     public static class Ui
     {
-        public static readonly Color PanelBg = new Color(0.04f, 0.05f, 0.07f, 0.84f);
-        public static readonly Color Accent = new Color(1.00f, 0.80f, 0.20f);
-        public static readonly Color TextMain = new Color(0.94f, 0.95f, 0.97f);
-        public static readonly Color TextDim = new Color(0.62f, 0.66f, 0.72f);
-        public static readonly Color ButtonBg = new Color(0.16f, 0.18f, 0.22f, 0.95f);
-        public static readonly Color ButtonOn = new Color(0.95f, 0.72f, 0.15f, 0.95f);
+        /// Jasny motyw (domyslny - rzutnik, nagrania). Ciemny: uruchomienie z argumentem -ciemny.
+        public static readonly bool Light = Array.IndexOf(Environment.GetCommandLineArgs(), "-ciemny") < 0;
+
+        public static Color PanelBg => Light ? new Color(0.98f, 0.98f, 0.97f, 0.93f) : new Color(0.04f, 0.05f, 0.07f, 0.84f);
+        public static Color PanelStrong => Light ? new Color(0.99f, 0.99f, 0.98f, 0.97f) : new Color(0.03f, 0.04f, 0.06f, 0.96f);
+        public static Color Accent => Light ? new Color(0.80f, 0.50f, 0.00f) : new Color(1.00f, 0.80f, 0.20f);
+        public static Color TextMain => Light ? new Color(0.10f, 0.10f, 0.11f) : new Color(0.94f, 0.95f, 0.97f);
+        public static Color TextDim => Light ? new Color(0.36f, 0.39f, 0.44f) : new Color(0.62f, 0.66f, 0.72f);
+        public static Color ButtonBg => Light ? new Color(0.88f, 0.89f, 0.91f, 0.95f) : new Color(0.16f, 0.18f, 0.22f, 0.95f);
+        public static Color ButtonOn => Light ? new Color(0.98f, 0.70f, 0.10f, 0.95f) : new Color(0.95f, 0.72f, 0.15f, 0.95f);
+        /// Podswietlenie biezacego slupka wykresu (na jasnym tle ciemne).
+        public static Color Highlight => Light ? new Color(0.10f, 0.10f, 0.11f) : Color.white;
+        public static Color Track => Light ? new Color(0, 0, 0, 0.12f) : new Color(1, 1, 1, 0.12f);
+        public static Color ChartBg => Light ? new Color(0, 0, 0, 0.04f) : new Color(1, 1, 1, 0.04f);
+
+        // kolory w tekscie (rich text): na jasnym tle ciemniejsze odcienie tych samych barw
+        public static string HexDim => Light ? "#5c6370" : "#9aa3b0";
+        public static string HexStrong => Light ? "#191919" : "#ffffff";
+        public static string HexData => Light ? "#a86f00" : "#ffcc33";
+        public static string HexArrive => Light ? "#1769c2" : "#4dbfff";
+        public static string HexEmpty => Light ? "#c81e2b" : "#f23340";
+        public static string HexLost => Light ? "#c2185b" : "#ff8095";
+        public static string HexWave => Light ? "#c2185b" : "#ff4d8c";
+        public static string HexModel => Light ? "#c45a00" : "#ff9f40";
 
         static Font _font;
         public static Font DefaultFont
@@ -154,7 +172,7 @@ namespace Veturilo.Viz
         {
             var root = Rect("Slider", parent, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), pos, size);
             var bg = Rect("Background", root, new Vector2(0, 0.35f), new Vector2(1, 0.65f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
-            bg.gameObject.AddComponent<Image>().color = new Color(1, 1, 1, 0.12f);
+            bg.gameObject.AddComponent<Image>().color = Ui.Track;
             var fillArea = Rect("Fill Area", root, new Vector2(0, 0.35f), new Vector2(1, 0.65f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             var fill = Rect("Fill", fillArea, Vector2.zero, new Vector2(0, 1), new Vector2(0, 0.5f), Vector2.zero, Vector2.zero);
             fill.gameObject.AddComponent<Image>().color = new Color(Accent.r, Accent.g, Accent.b, 0.55f);
@@ -187,7 +205,7 @@ namespace Veturilo.Viz
             this.highlight = highlight;
             area = Ui.Rect("Chart", parent, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), pos, size);
             var bg = area.gameObject.AddComponent<Image>();
-            bg.color = background ? new Color(1, 1, 1, 0.04f) : new Color(0, 0, 0, 0);
+            bg.color = background ? Ui.ChartBg : new Color(0, 0, 0, 0);
             bg.raycastTarget = false;
             bars = new Image[n];
             colors = new Color[n];

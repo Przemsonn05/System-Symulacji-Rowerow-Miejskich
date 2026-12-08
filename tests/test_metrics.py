@@ -162,3 +162,20 @@ def test_land_use_priority():
                        "n_park_300m": [1, 1, 1, 0, 0], "population_500m": [0, 0, 0, 20000, 0]})
     label, _ = land_use(st)
     assert label.tolist() == ["uczelnia", "biura", "park", "osiedle", "mieszane"]
+
+
+def test_subset_days_keeps_only_selected_local_days():
+    from src.metrics.io import subset_days
+
+    # 2 doby po 288 krokach od lokalnej polnocy 3.11; przejazdy po jednym w kazdej dobie
+    trips = pd.DataFrame({"t_departure": pd.to_datetime(["2026-11-03T08:00:00Z", "2026-11-04T08:00:00Z"]),
+                          "t_arrival": pd.to_datetime(["2026-11-03T08:15:00Z", "2026-11-04T08:15:00Z"]),
+                          "from_lat": LAT0, "from_lon": LON0, "to_lat": LAT0, "to_lon": LON0})
+    run = make_run([[1] * 576, [0] * 576], [0, 500], trips=trips)
+    day = dt.date(2026, 11, 4)
+    sub = subset_days(run, [day])
+    assert set(sub.local_dates) == {day}
+    assert len(sub.bikes) == 288
+    assert len(sub.trips) == 1
+    assert set(sub.day_type) == {day}
+    assert list(sub.stations["station_id"]) == list(run.stations["station_id"])

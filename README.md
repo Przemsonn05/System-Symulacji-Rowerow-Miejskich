@@ -9,6 +9,13 @@ Gdy model zachowuje się jak prawdziwe miasto, sprawdzamy na nim to, czego nie d
 2. **Od czego zależy liczba wypożyczeń?** Pora dnia, dzień tygodnia, pogoda, zajęcia na uczelniach, korki, otoczenie stacji.
 3. **Która strategia przewożenia rowerów najlepiej zmniejsza liczbę klientów odchodzących z niczym?** Na to odpowiada symulacja.
 
+> **Dla prowadzącego – wynik w skrócie:** [RAPORT_KONCOWY.md](RAPORT_KONCOWY.md) (projekt, model, kto co robił, jak
+> uruchomić + zastosowanie biznesowe) · [pełna analiza biznesowa](docs/biznes/RAPORT_BIZNESOWY.md) ·
+> [plan prezentacji](docs/PREZENTACJA.md). Najważniejsze: **algorytm progowy z 2 autami obsługuje klientów lepiej niż
+> dzisiejsze ok. 10 aut operatora (−20% utraconych klientów) i oszczędza ok. 1,76 mln zł na sezon**; 4 nowe stacje
+> w Wilanowie to **−125 tys. zł** (NPV 5 lat), ten sam budżet w lukach gęstej zabudowy: **+28 tys. zł**; kupno gruntu
+> pod stacje: **−1,1 mln zł**. Paczka do oddania: `./tools/pakuj_zip.ps1` → `dist/Veturilo_symulacja.zip`.
+
 **Ważne linki:** [silnik symulacji](docs/simulation.md) · [kontrakty między częściami](docs/kontrakty.md) · [raport końcowy](docs/raport/README.md) · [przykładowy przebieg z agentami](docs/przyklad_przebiegu/) · [wyniki emergencji](docs/wyniki/emergencja.md) · [hipotezy z danych](docs/wyniki/hipotezy_osoba1.md) · [eksperyment H3 z 5.11](docs/milestone-2026-11-05/REPORT.md) · [wizualizacja 3D](unity/README.md)
 
 ---
@@ -16,7 +23,7 @@ Gdy model zachowuje się jak prawdziwe miasto, sprawdzamy na nim to, czego nie d
 ## Spis treści
 
 1. [Jak uruchomić](#jak-uruchomić)
-2. [Stan prac (19.11.2026)](#stan-prac-19112026)
+2. [Stan prac (8.12.2026)](#stan-prac-8122026)
 3. [Najważniejsze wyniki](#najważniejsze-wyniki)
 4. [Hipotezy](#hipotezy)
 5. [Dane](#dane)
@@ -37,7 +44,9 @@ python -m src.metrics.hypotheses                             # hipotezy H2, A, B
 python -m src.metrics processed --sim <katalog przebiegu>    # emergencja: dane vs symulacja -> docs/wyniki/emergencja.md
 python -m src.viz.export                                     # dane -> Unity
 python -m src.viz.export_sim <katalogi przebiegów>           # symulacja -> Unity (do 4 strategii)
+python -m src.business                                       # analiza biznesowa -> docs/biznes/ (ok. 5 min; --quick, --from-runs)
 python -m pytest                                             # testy
+./tools/pakuj_zip.ps1                                        # paczka do oddania -> dist/Veturilo_symulacja.zip
 ```
 
 **Albo wszystko naraz:** `./run_all.ps1` (Windows/PowerShell; `-Quick` = szybkie sprawdzenie łańcucha w 10–15 min). Uruchamianie symulacji i eksperymentów: [`docs/simulation.md`](docs/simulation.md). Wizualizacja: Unity 6000.0.85f1, projekt `unity/`, scena `Assets/Scenes/Veturilo.unity` → Play ([szczegóły](unity/README.md)).
@@ -46,7 +55,7 @@ Folder `processed/` nie jest w repozytorium: każdy tworzy go u siebie polecenie
 
 ---
 
-## Stan prac (19.11.2026)
+## Stan prac (8.12.2026)
 
 Legenda: ✅ zrobione · 🟡 zrobione częściowo / wstępnie · ⬜ do zrobienia
 
@@ -56,14 +65,15 @@ Legenda: ✅ zrobione · 🟡 zrobione częściowo / wstępnie · ⬜ do zrobien
 
 | Część | Stan |
 |---|---|
-| Zbieranie danych (co 5 min, automatycznie) | ✅ działa samo od 22.10; 26 pełnych dób (18 roboczych), ok. 216 tys. przejazdów, pokrycie 98% (krótkie luki 10–12.11 i 16.11) |
+| Zbieranie danych (co 5 min, automatycznie) | ✅ cały sezon do 30.11: 38 pełnych dób (23.10–30.11), 261 tys. przejazdów |
 | Przetwarzanie danych + dane dla agentów | ✅ jedno polecenie `build` |
-| Pomiar emergencji (te same metryki dla danych i symulacji) | ✅ przeliczone na 26 dniach i na przebiegu silnika agentowego |
-| Hipotezy z danych H2, A, B, C | ✅ przeliczone na 26 dniach (ostatecznie na `dane-final`) |
-| Modele popytu, celu podróży i czasu jazdy + kalibracja i walidacja | 🟡 działają w silniku agentowym, kalibracja na 19 dniach; brak typów klientów i osobnego agenta-klienta |
+| Pomiar emergencji (te same metryki dla danych i symulacji) | ✅ przeliczone na 38 dniach; porównanie z modelem na danych z tego samego dnia |
+| Hipotezy z danych H2, A, B, C | ✅ przeliczone na 38 dniach |
+| Modele popytu, celu podróży i czasu jazdy + kalibracja i walidacja | ✅ kalibracja 23.10–15.11, walidacja 16–27.11 (RMSE 3,46 vs 4,36–4,55), model OD z poprawką Furnessa; brak typów klientów |
 | Silnik agentowy (SimPy + `src/agents/`): stacja, ciężarówka, dyspozytor Contract Net, pole „ciśnienia”, 7 strategii | ✅ (18.11, Osoba 3); eksperymenty do policzenia po 3.12 |
-| Wizualizacja 3D: prawdziwy dzień i symulacja obok siebie | ✅ zbudowany `Veturilo.exe`, wczytuje przebiegi silnika agentowego; brak filmu |
-| Raport końcowy | 🟡 spis rozdziałów i podział pracy; wersje robocze rozdziałów 2, 3, 9, 12 (Osoba 1), materiał do rozdziału 4 (`docs/ODD.md`) |
+| Wizualizacja 3D: prawdziwy dzień i symulacja obok siebie | ✅ `Veturilo.exe`, jasny motyw pod rzutnik (domyślnie; `L` – jasny dzień, `-ciemny`), wszystkie dni sezonu |
+| Analiza biznesowa (`src/business/`) | ✅ flota i algorytm, kolejne auto, nowe stacje (Wilanów vs luki), teren (pas / dzierżawa / zakup), +300 rowerów; NPV, progi opłacalności, wrażliwość |
+| Raport końcowy | ✅ [RAPORT_KONCOWY.md](RAPORT_KONCOWY.md) (30% projekt i model, 70% biznes), [plan prezentacji](docs/PREZENTACJA.md), paczka `tools/pakuj_zip.ps1` |
 
 ### Osoba 1: dane dla agentów, emergencja, 3D, raport
 
@@ -112,13 +122,33 @@ Szczegóły: [`docs/simulation.md`](docs/simulation.md), [`docs/ODD.md`](docs/OD
 
 ## Najważniejsze wyniki
 
+**Biznes (pełny sezon, 6 dni walidacyjnych × 3 powtórzenia na wariant, [raport](docs/biznes/RAPORT_BIZNESOWY.md)):**
+
+- Klient płaci średnio 0,61 zł za przejazd (83% przejazdów jest darmowych), miasto ok. 6,08 zł netto – o wyniku
+  decyduje koszt obsługi, a nie cennik.
+- **Algorytm progowy + 2 auta:** 308 zamiast 385 utraconych klientów na dobę i 1,76 mln zł mniej na sezon (wynik
+  dodatni przy każdej zmianie założeń: 1,39–2,11 mln zł). Kolejne auto (ok. 291 tys. zł/sezon) musiałoby ratować
+  ≥ 158 przejazdów dziennie, ratuje 30–65 – nie zwraca się.
+- **Nowe stacje:** próg opłacalności 12 nowych przejazdów na stację dziennie; Wilanów daje 8 (NPV −125 tys. zł),
+  luki w gęstej zabudowie 13 (NPV +28 tys. zł). Teren: pas drogowy 6 tys. zł/rok; zakup działek zamraża 4 mln zł.
+- **+300 rowerów:** 14,45 zł za dodatkowy przejazd (dziś 6,08 zł) – brakuje rowerów we właściwym miejscu, nie rowerów.
+
+**Dane i model:**
+
 1. **Dane są nasze.** Operator nie udostępnia listy przejazdów, tylko stan stacji i numery stojących rowerów. Zapisujemy to co 5 minut i **sami odtwarzamy przejazdy**: rower nr 12345 zniknął ze stacji A, a 15 min później pojawił się na B, więc ktoś przejechał z A do B.
 2. **Odtworzenie działa.** Przyrost rowerów na stacji zgadza się z liczbą odtworzonych przejazdów w 98,5% przypadków. Błędy feedu (rower „znika” na chwilę, skoki GPS) są wykrywane i odrzucane.
 3. **Skala:** ok. 8,3 tys. przejazdów w dzień roboczy, 6,8 tys. w sobotę, 6 tys. w niedzielę. Szczyty o 8:00 (~540/h) i 16:00 (~790/h). Typowy przejazd: 15 min i 1,9 km. Operator robi ok. 60–70 przewozów dziennie, zwykle po 4 rowery. Na stacjach stoi ok. 3 490 rowerów (operator deklaruje 4 566). Z ochłodzeniem w listopadzie przejazdów ubywa (do 8.11: ok. 9,7 tys. w dzień roboczy, od 9.11: ok. 6,1 tys.).
 4. **Puste stacje są skupione:** 10% stacji odpowiada za 44% czasu pustek, często to te same stacje i leżą obok siebie (Moran I = 0,60; H2).
 5. **Pustki rozchodzą się falami:** prawie połowa (47%) przypadków opróżnienia stacji ma sąsiada (≤ 800 m), który opróżnił się w ciągu 20 min. Fal jest więcej i są większe, niż wynikałoby z samej pory dnia i z tego, jak często stacje bywają puste (oba modele zerowe: p ≤ 0,002). To emergencja widoczna w danych.
 6. **Operator jeździ we właściwe miejsca, ale nie nadąża** (hipoteza C): kończy tylko 8% pustek, dowozi średnio 50 min po opróżnieniu stacji. Jest więc miejsce na lepszą strategię.
-7. **Silnik agentowy odtwarza rytm dnia** (szczyt o 16:00, popyt dnia 17.11), ale stacje pustoszeją w nim za często (340 vs 176 razy na dobę) i bez wzoru przestrzennego (Moran 0,04 vs 0,60; fale nie różnią się od losowych). Lepsza relokacja zmniejsza utracony popyt (17.11: bez relokacji 542, operator 469, progowa 366 klientów) i liczbę fal. Brakujący wzór przestrzenny to zadanie dla agenta-klienta (typy, aplikacja) i kalibracji na wielu metrykach.
+7. **Silnik agentowy odtwarza rytm dnia i skupienie pustek** – porównanie uczciwe, z danymi z tego samego dnia
+   (17.11, modele końcowe): szczyt o 16:00 w obu, Gini pustek 0,86 vs 0,91 w danych. Stacje pustoszeją w nim częściej
+   (211 vs 130 razy na dobę), a fal pustek model nie odtwarza (dane: 1,44× więcej niż przy losowym rozmieszczeniu,
+   p = 0,003; model: 1,05×, p = 0,30). Uwaga: Moran I z 38 dni (0,59) nie jest porównywalny z jedną dobą (w danych
+   17.11: 0,19) – dlatego `python -m src.metrics --sim` liczy teraz też kolumnę „dane, te same dni”.
+8. **Walidacja (16–27.11, dni spoza kalibracji):** błąd zapełnienia stacji 3,46 roweru vs 4,36–4,55 prostych prognoz.
+   W końcówce sezonu model wypożycza średnio ok. 15% za dużo (najbardziej w weekendy; dodanie deszczu, zmroku i soboty
+   do modelu popytu tego nie poprawia) – dlatego decyzje porównujemy jako różnice na tych samych klientach.
 
 **Czy danych jest dość?** Na dni robocze tak (18). Na weekendy na granicy (4 soboty, 4 niedziele i święta). Pogoda: −4…14 °C, 60 h mrozu, 49 h z opadem – tylko jesień. Dane zbieramy do końca sezonu (30.11).
 
@@ -130,13 +160,13 @@ H1–H6 pochodzą z planu projektu, A–C wynikły z analizy danych.
 
 | | Hipoteza | Stan | Wynik / co dalej | Kto |
 |---|---|---|---|---|
-| **H1** | Pogoda zmienia liczbę wypożyczeń (deszcz, zmrok, temperatura jako „odwrócone U”) | 🟡 | Pierwsze oszacowanie w modelu popytu (13 dni). Od 7.11 są dni z mrozem (do −4 °C) i deszczem – do przeliczenia na pełnych danych. | Osoba 2 |
+| **H1** | Pogoda zmienia liczbę wypożyczeń (deszcz, zmrok, temperatura jako „odwrócone U”) | ✅ | Pełny sezon (36 dni, 293 tys. obserwacji stacja × godzina, błędy klastrowane po godzinie): opad log(1+mm) IRR 0,33 (CI 0,28–0,39), +5 °C IRR 1,54, zmrok IRR 0,72 – wszystkie p < 10⁻¹². | Osoba 2 |
 | **H2** | Puste stacje to problem niewielkiej części stacji | ✅ | Gini czasu pustek 0,67 (95% CI 0,65–0,70), 10% stacji = 44% pustek (26 dni); zbiory najczęściej pustych stacji z różnych dni pokrywają się 3× częściej niż losowo; skupiska w przestrzeni (Moran 0,60). [Top 10 rano](docs/wyniki/top10_puste_rano.csv). | Osoba 1 |
-| **H3** | Lepsza strategia przewożenia zmniejsza utracony popyt; każda kolejna ciężarówka daje mniej | 🟡 | Wstępnie: strategia progowa z 4 ciężarówkami zmniejsza utracony popyt z 380 do 149 klientów/dobę, ale na roboczych parametrach. Do przeliczenia na modelach Osoby 2 i 6 strategiach. [Raport](docs/milestone-2026-11-05/REPORT.md). | Osoba 3 |
+| **H3** | Lepsza strategia przewożenia zmniejsza utracony popyt; każda kolejna ciężarówka daje mniej | ✅ | Potwierdzona na modelach końcowych (6 dni × 3 powtórzenia, 4 strategie × 1–6 aut, [`src/business`](docs/biznes/RAPORT_BIZNESOWY.md)): strategia progowa zmniejsza utracony popyt z 433 (bez aut) do 153 klientów/dobę przy 6 autach, kolejne auta dają coraz mniej (65 → 51 → 43 → 30 na auto). Wybór algorytmu ważniejszy niż liczba aut: „pole ciśnienia” nie poprawia obsługi przy większej flocie. | Osoba 3 |
 | **H4** | Zajęcia na uczelniach zwiększają popyt przy uczelniach | 🟡 | Model gotowy, ale prawie wszystkie zebrane dni to dni zajęć; trzeba porównać z przerwą świąteczną. | Osoba 2 |
 | **H5a** | W korki ludzie częściej wybierają rower | 🟡 | Pierwsze oszacowanie w modelu popytu (z kontrolą godziny). | Osoba 2 |
 | **H5b** | Korki spowalniają ciężarówki i psują relokację | ⬜ | Silnik umie spowalniać ciężarówki; eksperyment do zrobienia. | Osoba 3 |
-| **H6** | Otoczenie stacji wyjaśnia różnice w popycie | ⬜ | Dane gotowe (`stations` + `station_hourly`); potrzebne do scenariusza „nowa stacja”. | Osoba 2 |
+| **H6** | Otoczenie stacji wyjaśnia różnice w popycie | ✅ | Regresja grzbietowa na cechach otoczenia (mieszkańcy, biura, lokale, uczelnie, metro, drogi rowerowe): R² = 0,49 w 10-krotnej walidacji krzyżowej na 343 stacjach (`src/business/market.py`, `StationDemandModel`); używana do wyboru miejsc na nowe stacje. | Osoba 2, Osoba 1 |
 | **A** | Darmowe 20 minut kształtuje długość jazdy | ✅ | 77% przejazdów mieści się w 20 min; tuż za progiem przejazdów ubywa szybciej (0,71× trendu, CI 0,68–0,72). Model czasu jazdy musi to uwzględnić. | Osoba 1 |
 | **B** | E-rowery to osobna grupa klientów | ✅ | 8% rowerów, ale 20% przejazdów; jeździ się nimi dalej; klienci omijają rozładowane (9% wypożyczeń z baterią < 20% przy 15% takich rowerów na stacjach). | Osoba 1 |
 | **C** | Operator nie nadąża tam, gdzie brakuje rowerów | ✅ | Jeździ we właściwe miejsca (ρ = 0,77), ale kończy tylko 8% pustek w dzień, po medianie 50 min. Reguła operatora dla symulacji: `operator_rule.json`. | Osoba 1 |

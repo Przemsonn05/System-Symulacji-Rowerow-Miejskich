@@ -1,0 +1,687 @@
+{
+  "fares": {
+    "trips": 261318,
+    "days": 38,
+    "trips_per_day": 6876.789473684211,
+    "fee_per_trip": 0.6119440681468555,
+    "paid_share": 0.17065031876870326,
+    "ebike_share": 0.20437933858364138,
+    "fee_per_trip_ebike": 1.2728430197723188,
+    "fee_per_trip_standard": 0.442172093694387,
+    "revenue_per_day": 4208.210526315789
+  },
+  "operator_fleet": {
+    "concurrent_max_median": 9.0,
+    "concurrent_max_p90": 12.0,
+    "jobs_per_day": 56.8421052631579,
+    "bikes_per_day": 278.5263157894737,
+    "km_per_job": 4.1745
+  },
+  "price_per_trip_today": 6.08321135091714,
+  "h6": {
+    "cv_r2": 0.4944348787353787,
+    "cv_mdape": 0.3562892518506683,
+    "n": 343,
+    "effects": {
+      "dist_university_m": -0.2118032554992293,
+      "dist_metro_m": -0.1666086694581339,
+      "dist_center_m": -0.11652381330735334,
+      "cycleway_m_300m": 0.11188090207352712,
+      "n_restaurant_300m": 0.10564476542678716,
+      "population_500m": 0.08532284780111346,
+      "n_university_300m": -0.059748974835630075,
+      "n_office_300m": 0.04290899517984118,
+      "n_cafe_300m": -0.03723267946448721,
+      "dist_train_station_m": -0.02605725028497194,
+      "n_mall_300m": 0.022046808195169843,
+      "departures_total_300m": -0.019435622657806233,
+      "n_park_300m": -0.0043600648705018775,
+      "n_school_300m": -0.002542044576617164
+    }
+  },
+  "status_quo": {
+    "lost_per_day": 384.6111111111111,
+    "lost_share": 0.05410039995985706,
+    "cost_year": 2404121.448979857,
+    "truck_km_per_day": 696.1570572738017
+  },
+  "cheapest_same_service": {
+    "scenario": "predictive_1",
+    "label": "predykcyjna, 1 auto",
+    "strategy": "predictive",
+    "trucks": 1,
+    "lost_per_day": 364.0,
+    "lost_share": 0.05068716468192905,
+    "rentals_per_day": 6735.888888888889,
+    "truck_km_per_day": 282.8616394349785,
+    "cost_year": 355867.8419668152,
+    "savings_year": 2048253.6070130416,
+    "d_lost_day": -18.22416666666667,
+    "d_lost_ci": 15.4087453217078,
+    "d_trips_season": 5011.645833333334,
+    "d_lost_season": -5011.645833333334,
+    "fare_revenue": 3066.846939361238,
+    "city_value": 30486.900820109928,
+    "customer_time": 36588.5325151517,
+    "extra_cost_year": -2048253.6070130416,
+    "capex": 0.0,
+    "price_per_trip_today": 6.08321135091714,
+    "cost_per_extra_trip": -408.69879379539316,
+    "net_city_year": 2081807.3547725128,
+    "net_social_year": 2118395.8872876647,
+    "npv_city": 8769329.909768086,
+    "payback_years": NaN
+  },
+  "robust": {
+    "scenario": "threshold_2",
+    "label": "progowa, 2 auta",
+    "strategy": "threshold",
+    "trucks": 2,
+    "lost_per_day": 308.44444444444446,
+    "lost_share": 0.04276865465256527,
+    "rentals_per_day": 6791.444444444444,
+    "truck_km_per_day": 565.6696080787534,
+    "cost_year": 646113.6783215082,
+    "savings_year": 1758007.7706583487,
+    "d_lost_day": -73.79416666666667,
+    "d_lost_ci": 15.565287086703647,
+    "d_trips_season": 20293.395833333336,
+    "d_lost_season": -20293.395833333336,
+    "fare_revenue": 12418.423202764448,
+    "city_value": 123449.01588198794,
+    "customer_time": 142761.6920805258,
+    "extra_cost_year": -1758007.7706583487,
+    "capex": 0.0,
+    "price_per_trip_today": 6.08321135091714,
+    "cost_per_extra_trip": -86.62955106659363,
+    "net_city_year": 1893875.2097431011,
+    "net_social_year": 2036636.9018236268,
+    "npv_city": 7977691.347902508,
+    "payback_years": NaN
+  },
+  "robust_target": 336.2777777777777,
+  "quality": {
+    "scenario": "threshold_6",
+    "label": "progowa, 6 aut",
+    "strategy": "threshold",
+    "trucks": 6,
+    "lost_per_day": 153.33333333333334,
+    "lost_share": 0.02093135798249875,
+    "rentals_per_day": 6946.555555555556,
+    "truck_km_per_day": 1757.6137095767006,
+    "cost_year": 1821288.5067834957,
+    "savings_year": 582832.9421963613,
+    "d_lost_day": -230.40749999999997,
+    "d_lost_ci": 18.82955655731816,
+    "d_trips_season": 63362.06249999999,
+    "d_lost_season": -63362.06249999999,
+    "fare_revenue": 38774.03829242531,
+    "city_value": 385444.8178175212,
+    "customer_time": 443977.2629469776,
+    "extra_cost_year": -582832.9421963613,
+    "capex": 0.0,
+    "price_per_trip_today": 6.08321135091714,
+    "cost_per_extra_trip": -9.198452815458166,
+    "net_city_year": 1007051.7983063078,
+    "net_social_year": 1451029.0612532853,
+    "npv_city": 4242068.525374318,
+    "payback_years": NaN
+  },
+  "recommended": {
+    "scenario": "threshold_2",
+    "label": "progowa, 2 auta",
+    "strategy": "threshold",
+    "trucks": 2,
+    "lost_per_day": 308.44444444444446,
+    "lost_share": 0.04276865465256527,
+    "rentals_per_day": 6791.444444444444,
+    "truck_km_per_day": 565.6696080787534,
+    "cost_year": 646113.6783215082,
+    "savings_year": 1758007.7706583487,
+    "d_lost_day": -73.79416666666667,
+    "d_lost_ci": 15.565287086703647,
+    "d_trips_season": 20293.395833333336,
+    "d_lost_season": -20293.395833333336,
+    "fare_revenue": 12418.423202764448,
+    "city_value": 123449.01588198794,
+    "customer_time": 142761.6920805258,
+    "extra_cost_year": -1758007.7706583487,
+    "capex": 0.0,
+    "price_per_trip_today": 6.08321135091714,
+    "cost_per_extra_trip": -86.62955106659363,
+    "net_city_year": 1893875.2097431011,
+    "net_social_year": 2036636.9018236268,
+    "npv_city": 7977691.347902508,
+    "payback_years": NaN
+  },
+  "best_value": {
+    "scenario": "predictive_1",
+    "label": "predykcyjna, 1 auto",
+    "strategy": "predictive",
+    "trucks": 1,
+    "lost_per_day": 364.0,
+    "lost_share": 0.05068716468192905,
+    "rentals_per_day": 6735.888888888889,
+    "truck_km_per_day": 282.8616394349785,
+    "cost_year": 355867.8419668152,
+    "savings_year": 2048253.6070130416,
+    "d_lost_day": -18.22416666666667,
+    "d_lost_ci": 15.4087453217078,
+    "d_trips_season": 5011.645833333334,
+    "d_lost_season": -5011.645833333334,
+    "fare_revenue": 3066.846939361238,
+    "city_value": 30486.900820109928,
+    "customer_time": 36588.5325151517,
+    "extra_cost_year": -2048253.6070130416,
+    "capex": 0.0,
+    "price_per_trip_today": 6.08321135091714,
+    "cost_per_extra_trip": -408.69879379539316,
+    "net_city_year": 2081807.3547725128,
+    "net_social_year": 2118395.8872876647,
+    "npv_city": 8769329.909768086,
+    "payback_years": NaN
+  },
+  "stations": [
+    {
+      "scenario": "stacje_wilanow",
+      "label": "4 nowe stacje: Wilanów",
+      "rentals_new_stations": 37.94444444444444,
+      "d_rentals_day": 32.695,
+      "d_lost_day": -1.9841666666666666,
+      "cost_year_per_station": 22455.973227164937,
+      "d_rentals_ci": 7.249714531229055,
+      "d_trips_season": 8991.125,
+      "d_lost_season": -545.6458333333334,
+      "fare_revenue": 5502.065609716897,
+      "city_value": 54694.91365751487,
+      "customer_time": 2114.5852157891427,
+      "extra_cost_year": 89823.89290865975,
+      "capex": 252000.0,
+      "price_per_trip_today": 6.08321135091714,
+      "cost_per_extra_trip": 9.990284075536682,
+      "net_city_year": -29626.91364142798,
+      "net_social_year": -27512.328425638836,
+      "npv_city": -124799.3381012342,
+      "payback_years": 8.345205583972355
+    },
+    {
+      "scenario": "stacje_najlepsze",
+      "label": "4 nowe stacje: luki w gęstej zabudowie",
+      "rentals_new_stations": 90.44444444444444,
+      "d_rentals_day": 52.349999999999994,
+      "d_lost_day": 18.313333333333333,
+      "cost_year_per_station": 22455.973227164937,
+      "d_rentals_ci": 7.510919381085438,
+      "d_trips_season": 14396.249999999998,
+      "d_lost_season": 5036.166666666666,
+      "fare_revenue": 8809.699791059167,
+      "city_value": 87575.43141064087,
+      "customer_time": -38363.67633400908,
+      "extra_cost_year": 89823.89290865975,
+      "capex": 252000.0,
+      "price_per_trip_today": 6.08321135091714,
+      "cost_per_extra_trip": 6.23939518337482,
+      "net_city_year": 6561.238293040296,
+      "net_social_year": -31802.43804096878,
+      "npv_city": 27638.322574069723,
+      "payback_years": 3.796030759272591
+    },
+    {
+      "scenario": "rowery_300",
+      "label": "+300 rowerów",
+      "rentals_new_stations": NaN,
+      "d_rentals_day": 74.0525,
+      "d_lost_day": -74.0525,
+      "cost_year_per_station": NaN,
+      "d_rentals_ci": 11.955396796574506,
+      "d_trips_season": 20364.4375,
+      "d_lost_season": -20364.4375,
+      "fare_revenue": 12461.896729272381,
+      "city_value": 123881.17735504267,
+      "customer_time": 136581.42495865506,
+      "extra_cost_year": 294266.22045274894,
+      "capex": 1050000.0,
+      "price_per_trip_today": 6.08321135091714,
+      "cost_per_extra_trip": 14.45000484068116,
+      "net_city_year": -157923.1463684339,
+      "net_social_year": -21341.72140977884,
+      "npv_city": -665229.7426649854,
+      "payback_years": 11.49512440352936
+    }
+  ],
+  "marginal_truck": [
+    {
+      "label": "bez rozwożenia",
+      "trucks": 0,
+      "lost_per_day": 432.94444444444446,
+      "extra_trips_season": NaN,
+      "extra_cost_year": NaN,
+      "cost_per_extra_trip_marg": NaN
+    },
+    {
+      "label": "progowa, 1 auto",
+      "trucks": 1,
+      "lost_per_day": 372.94444444444446,
+      "extra_trips_season": 16297.416666666666,
+      "extra_cost_year": 355441.59258867137,
+      "cost_per_extra_trip_marg": 21.809689219989142
+    },
+    {
+      "label": "progowa, 2 auta",
+      "trucks": 2,
+      "lost_per_day": 308.44444444444446,
+      "extra_trips_season": 17671.958333333336,
+      "extra_cost_year": 290672.08573283686,
+      "cost_per_extra_trip_marg": 16.448210223796373
+    },
+    {
+      "label": "progowa, 3 auta",
+      "trucks": 3,
+      "lost_per_day": 256.72222222222223,
+      "extra_trips_season": 14257.374999999993,
+      "extra_cost_year": 292162.01036693924,
+      "cost_per_extra_trip_marg": 20.491991714248897
+    },
+    {
+      "label": "progowa, 4 auta",
+      "trucks": 4,
+      "lost_per_day": 214.11111111111111,
+      "extra_trips_season": 11621.729166666672,
+      "extra_cost_year": 292883.22932780464,
+      "cost_per_extra_trip_marg": 25.2013469878346
+    },
+    {
+      "label": "progowa, 6 aut",
+      "trucks": 6,
+      "lost_per_day": 153.33333333333334,
+      "extra_trips_season": 17189.562499999993,
+      "extra_cost_year": 590129.5887672435,
+      "cost_per_extra_trip_marg": 34.3306927542364
+    }
+  ],
+  "tornado_wilanow": {
+    "base": -124799.3381012342,
+    "rows": [
+      {
+        "param": "station_capex",
+        "low": 79999.99999999996,
+        "high": -180000.0000000001,
+        "range": 260000.00000000006
+      },
+      {
+        "param": "station_opex_year",
+        "low": 50548.36542678854,
+        "high": -101096.73085357714,
+        "range": 151645.0962803657
+      },
+      {
+        "param": "contract_per_season",
+        "low": -35006.99492035,
+        "high": 95251.59082978943,
+        "range": 130258.58575013943
+      },
+      {
+        "param": "horizon_years",
+        "low": -46483.77547980999,
+        "high": 60316.35306486595,
+        "range": 106800.12854467594
+      },
+      {
+        "param": "bike_capex",
+        "low": 32000.0,
+        "high": -48000.0,
+        "range": 80000.0
+      },
+      {
+        "param": "road_lane_fee_m2_year",
+        "low": 25274.182713394257,
+        "high": -37911.27407009143,
+        "range": 63185.456783485686
+      },
+      {
+        "param": "discount_rate",
+        "low": 7230.924732329964,
+        "high": -9744.943342572136,
+        "range": 16975.8680749021
+      },
+      {
+        "param": "season_level",
+        "low": -2317.670192017831,
+        "high": 13906.021152106696,
+        "range": 16223.691344124527
+      },
+      {
+        "param": "season_days",
+        "low": -2528.367482201269,
+        "high": 0.0,
+        "range": 2528.367482201269
+      }
+    ]
+  },
+  "tornado_fleet": {
+    "base": 1758007.7706583487,
+    "rows": [
+      {
+        "param": "driver_cost_month",
+        "low": -260526.31578947394,
+        "high": 347368.42105263146,
+        "range": 607894.7368421054
+      },
+      {
+        "param": "drivers_per_van",
+        "low": -369078.9473684211,
+        "high": 0.0,
+        "range": 369078.9473684211
+      },
+      {
+        "param": "season_days",
+        "low": -164380.06153342128,
+        "high": 0.0,
+        "range": 164380.06153342128
+      },
+      {
+        "param": "van_lease_month",
+        "low": -67200.0,
+        "high": 86400.0,
+        "range": 153600.0
+      },
+      {
+        "param": "software_capex",
+        "low": 16617.74803018337,
+        "high": -35609.46006467845,
+        "range": 52227.208094861824
+      },
+      {
+        "param": "software_opex_year",
+        "low": 15000.0,
+        "high": -30000.0,
+        "range": 45000.0
+      },
+      {
+        "param": "fuel_per_km",
+        "low": -5382.6072792958,
+        "high": 8971.012132159434,
+        "range": 14353.619411455235
+      }
+    ]
+  },
+  "candidates_wilanow": [
+    {
+      "lat": 52.138849096616575,
+      "lon": 21.073593852440307,
+      "demand_per_day": 12.59150688836446,
+      "dist_station_m": 620.8460221389224,
+      "population_500m": 2079
+    },
+    {
+      "lat": 52.17684439243705,
+      "lon": 21.073593852440307,
+      "demand_per_day": 9.86572351070897,
+      "dist_station_m": 624.2432324339043,
+      "population_500m": 5736
+    },
+    {
+      "lat": 52.1298025976117,
+      "lon": 21.08237816992041,
+      "demand_per_day": 9.68151519542272,
+      "dist_station_m": 637.6745616762543,
+      "population_500m": 5528
+    },
+    {
+      "lat": 52.16960719323315,
+      "lon": 21.058953323306802,
+      "demand_per_day": 9.593908658206068,
+      "dist_station_m": 652.0195819790907,
+      "population_500m": 2049
+    }
+  ],
+  "candidates_best": [
+    {
+      "lat": 52.229928585471164,
+      "lon": 21.05116563251028,
+      "demand_per_day": 36.225650427709006,
+      "dist_station_m": 528.7317519686798,
+      "population_500m": 9971,
+      "district": "Praga-Południe"
+    },
+    {
+      "lat": 52.27697038029651,
+      "lon": 20.93969294963689,
+      "demand_per_day": 29.52462607590872,
+      "dist_station_m": 581.3092075315811,
+      "population_500m": 6642,
+      "district": "Bielany"
+    },
+    {
+      "lat": 52.27154248089359,
+      "lon": 20.963160882873392,
+      "demand_per_day": 24.981806959022204,
+      "dist_station_m": 520.1591922624995,
+      "population_500m": 5446,
+      "district": "Żoliborz"
+    },
+    {
+      "lat": 52.27154248089359,
+      "lon": 21.018897224310088,
+      "demand_per_day": 24.912648912486173,
+      "dist_station_m": 938.3155116064577,
+      "population_500m": 11092,
+      "district": "Praga-Północ"
+    }
+  ],
+  "hotspots": [
+    {
+      "lat": 52.21764733333333,
+      "lon": 21.03305386111111,
+      "n": 36,
+      "ends": 18,
+      "dist_station_m": 505.6412767702855,
+      "per_day": 0.9473684210526315,
+      "district": "Śródmieście"
+    },
+    {
+      "lat": 52.23808294117647,
+      "lon": 20.978726382352942,
+      "n": 34,
+      "ends": 18,
+      "dist_station_m": 429.1818913672772,
+      "per_day": 0.8947368421052632,
+      "district": "Wola"
+    },
+    {
+      "lat": 52.21713733333333,
+      "lon": 21.037694533333333,
+      "n": 30,
+      "ends": 15,
+      "dist_station_m": 591.4856679595142,
+      "per_day": 0.7894736842105263,
+      "district": "Śródmieście"
+    },
+    {
+      "lat": 52.236287619047616,
+      "lon": 21.087774047619046,
+      "n": 21,
+      "ends": 10,
+      "dist_station_m": 487.23034436524733,
+      "per_day": 0.5526315789473685,
+      "district": "Praga-Południe"
+    },
+    {
+      "lat": 52.23138085000001,
+      "lon": 21.04128635,
+      "n": 20,
+      "ends": 11,
+      "dist_station_m": 445.1058862622948,
+      "per_day": 0.5263157894736842,
+      "district": "Śródmieście"
+    },
+    {
+      "lat": 52.2401113,
+      "lon": 20.975325750000003,
+      "n": 20,
+      "ends": 10,
+      "dist_station_m": 377.77276482070334,
+      "per_day": 0.5263157894736842,
+      "district": "Wola"
+    },
+    {
+      "lat": 52.2807016,
+      "lon": 21.0112011,
+      "n": 20,
+      "ends": 12,
+      "dist_station_m": 1003.3331498268411,
+      "per_day": 0.5263157894736842,
+      "district": "Praga-Północ"
+    },
+    {
+      "lat": 52.22145045,
+      "lon": 21.0439803,
+      "n": 20,
+      "ends": 10,
+      "dist_station_m": 603.6225931251056,
+      "per_day": 0.5263157894736842,
+      "district": "Śródmieście"
+    },
+    {
+      "lat": 52.26022866666667,
+      "lon": 21.00706677777778,
+      "n": 18,
+      "ends": 6,
+      "dist_station_m": 511.9559335680987,
+      "per_day": 0.47368421052631576,
+      "district": "Śródmieście"
+    },
+    {
+      "lat": 52.186264666666666,
+      "lon": 21.063207777777777,
+      "n": 18,
+      "ends": 9,
+      "dist_station_m": 635.0526870629693,
+      "per_day": 0.47368421052631576,
+      "district": "Mokotów"
+    },
+    {
+      "lat": 52.23614305555556,
+      "lon": 20.978928555555555,
+      "n": 18,
+      "ends": 10,
+      "dist_station_m": 359.96283435193516,
+      "per_day": 0.47368421052631576,
+      "district": "Wola"
+    },
+    {
+      "lat": 52.210881722222226,
+      "lon": 20.993042944444444,
+      "n": 18,
+      "ends": 8,
+      "dist_station_m": 549.6731304013043,
+      "per_day": 0.47368421052631576,
+      "district": "Ochota"
+    },
+    {
+      "lat": 52.26343911764706,
+      "lon": 20.928183352941176,
+      "n": 17,
+      "ends": 9,
+      "dist_station_m": 389.47404337842624,
+      "per_day": 0.4473684210526316,
+      "district": "Bemowo"
+    },
+    {
+      "lat": 52.23129870588235,
+      "lon": 21.08426829411765,
+      "n": 17,
+      "ends": 8,
+      "dist_station_m": 502.0356020669192,
+      "per_day": 0.4473684210526316,
+      "district": "Praga-Południe"
+    },
+    {
+      "lat": 52.22698205882353,
+      "lon": 21.001400352941175,
+      "n": 17,
+      "ends": 10,
+      "dist_station_m": 331.04676028087584,
+      "per_day": 0.4473684210526316,
+      "district": "Ochota"
+    }
+  ],
+  "days": [
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-25"
+  ],
+  "seeds": [
+    1000,
+    1001,
+    1002
+  ],
+  "break_even": {
+    "station_trips_day": 12.196592812453938,
+    "station_cost_year": 22455.973227164937,
+    "truck_trips_day": 158.02452246286035,
+    "truck_cost_year": 290949.65292586037,
+    "km_per_truck_day": 285.818948627379
+  },
+  "land_options": [
+    {
+      "option": "pas drogowy (opłata miejska)",
+      "price_m2": NaN,
+      "land_year": 6000.0,
+      "upfront": 0.0,
+      "npv": -124799.3381012342
+    },
+    {
+      "option": "dzierżawa, Wilanów (ok. 1 000 zł/m²)",
+      "price_m2": 1000.0,
+      "land_year": 6000.0,
+      "upfront": 0.0,
+      "npv": -124799.3381012342
+    },
+    {
+      "option": "dzierżawa, Stary Wilanów (ok. 4 500 zł/m²)",
+      "price_m2": 4500.0,
+      "land_year": 27000.0,
+      "upfront": 0.0,
+      "npv": -213258.97759811417
+    },
+    {
+      "option": "zakup działki ok. 1 000 m² na stację, Wilanów (ok. 1 000 zł/m²)",
+      "price_m2": 1000.0,
+      "land_year": 0.0,
+      "upfront": 4000000.0,
+      "npv": -1110492.4639236117
+    }
+  ],
+  "station_base": "progowa, 3 auta",
+  "none": {
+    "scenario": "brak",
+    "label": "bez rozwożenia",
+    "strategy": "none",
+    "trucks": 0,
+    "lost_per_day": 432.94444444444446,
+    "lost_share": 0.060724651669506996,
+    "rentals_per_day": 6666.944444444444,
+    "truck_km_per_day": 0.0,
+    "cost_year": 0.0,
+    "savings_year": 2404121.448979857,
+    "d_lost_day": 49.73083333333333,
+    "d_lost_ci": 11.515119245662637,
+    "d_trips_season": -13675.979166666666,
+    "d_lost_season": 13675.979166666666,
+    "fare_revenue": -8368.934327141644,
+    "city_value": -83193.87170157299,
+    "customer_time": -95581.77193240773,
+    "extra_cost_year": -2404121.448979857,
+    "capex": 0.0,
+    "price_per_trip_today": 6.08321135091714,
+    "cost_per_extra_trip": Infinity,
+    "net_city_year": 2312558.642951142,
+    "net_social_year": 2216976.8710187343,
+    "npv_city": 9741338.27956438,
+    "payback_years": NaN
+  }
+}

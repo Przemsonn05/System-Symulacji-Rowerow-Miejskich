@@ -71,7 +71,7 @@ class StationAgent(Agent):
         target = self.capacity * self.target_fill
         cap = max(1, self.capacity)
         s = (forecast - target) / cap
-        s = float(np.clip(s, -1.0, 1.0))
+        s = min(1.0, max(-1.0, float(s)))  # skalar: np.clip byl tu ~10x wolniejszy
         self.signal_value = s
         prev_state = self.signal_state
         fill_ratio = forecast / cap
